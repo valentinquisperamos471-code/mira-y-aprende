@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mira y Aprende | Cine Reciclable</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #000;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* LOADER */
+
+      #loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 999999;
+        animation: fadeOut 4s forwards;
+      }
+
+      #loader h1 {
+        font-size: 4rem;
+        color: #22c55e;
+        text-shadow: 0 0 25px #22c55e;
+        animation: pulse 2s infinite;
+        text-align: center;
+      }
+
+      #loader p {
+        margin-top: 15px;
+        color: #ccc;
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.5;
+        }
+      }
+
+      @keyframes fadeOut {
+        0% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      /* NAV */
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        background: #0a0a0af0;
+        backdrop-filter: blur(10px);
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #222;
+      }
+
+      .topbar h1 {
+        color: #22c55e;
+        font-size: 2rem;
+      }
+
+      .user-box {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      input,
+      select {
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        font-weight: bold;
+      }
+
+      /* HERO */
+
+      .hero {
+        height: 90vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+          url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero h2 {
+        font-size: 5rem;
+        text-shadow: 0 0 25px #22c55e;
+        animation: pulse 2s infinite;
+      }
+
+      .hero p {
+        margin-top: 20px;
+        font-size: 1.3rem;
+        color: #ddd;
+      }
+
+      .main-btn {
+        margin-top: 25px;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 15px;
+        background: #16a34a;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      /* SIDE */
+
+      .side-panels {
+        position: fixed;
+        left: 20px;
+        top: 120px;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .panel {
+        background: #111;
+        padding: 20px;
+        border-radius: 20px;
+        width: 250px;
+      }
+
+      .panel p {
+        margin: 10px 0;
+      }
+
+      /* MOVIES */
+
+      .movies {
+        padding: 60px 20px;
+      }
+
+      .movies h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+      }
+
+      .movie-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .movie {
+        background: #111;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+
+      .movie:hover {
+        transform: translateY(-8px);
+      }
+
+      .movie img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+      }
+
+      .movie-content {
+        padding: 18px;
+      }
+
+      .movie-content small {
+        color: #22c55e;
+      }
+
+      .movie-content h3 {
+        margin: 10px 0;
+      }
+
+      .movie-content p {
+        color: #aaa;
+      }
+
+      .movie-content button {
+        margin-top: 15px;
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: #16a34a;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      /* COMBOS */
+
+      .combos {
+        padding: 60px 20px;
+      }
+
+      .combo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .combo {
+        background: #111;
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+      }
+
+      .combo img {
+        width: 90px;
+        margin-bottom: 15px;
+      }
+
+      /* RESERVA */
+
+      .reserve {
+        padding: 50px 20px;
+      }
+
+      .reserve-box {
+        background: #111;
+        padding: 25px;
+        border-radius: 20px;
+      }
+
+      .time-btn,
+      .reserve-btn {
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: #16a34a;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        margin: 10px 5px;
+      }
+
+      .screen {
+        background: white;
+        color: black;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        margin: 20px 0;
+        font-weight: bold;
+      }
+
+      .seats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .seat {
+        height: 65px;
+        border: none;
+        border-radius: 12px;
+        background: #3f3f46;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .selected {
+        background: #16a34a;
+      }
+
+      /* TICKET */
+
+      .ticket {
+        background: white;
+        color: black;
+        padding: 25px;
+        border-radius: 20px;
+        margin-top: 25px;
+      }
+
+      .ticket h3 {
+        background: #16a34a;
+        color: white;
+        padding: 15px;
+        margin: -25px -25px 20px;
+        border-radius: 20px 20px 0 0;
+        text-align: center;
+      }
+
+      /* WHATSAPP */
+
+      .whatsapp {
+        position: fixed;
+        right: 20px;
+        bottom: 90px;
+        background: #16a34a;
+        padding: 14px 18px;
+        border-radius: 15px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        z-index: 999;
+      }
+
+      /* ADMIN */
+
+      #adminBtn {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        padding: 14px 18px;
+        border: none;
+        border-radius: 15px;
+        background: #16a34a;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 999;
+      }
+
+      /* SUCCESS */
+
+      .success {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #16a34a;
+        padding: 15px 25px;
+        border-radius: 15px;
+        font-weight: bold;
+        z-index: 99999;
+        animation: fade 3s forwards;
+      }
+
+      @keyframes fade {
+        0% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* BARRA */
+
+      .bar-bg {
+        width: 100%;
+        height: 25px;
+        background: #333;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+
+      .bar-fill {
+        height: 100%;
+        width: 0%;
+        background: #22c55e;
+        transition: 1s;
+      }
+
+      /* CONFETI */
+
+      .confetti {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        top: -10px;
+        z-index: 999999;
+        animation: fall 4s linear forwards;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(0) rotate(0);
+        }
+
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+        }
+      }
+
+      .footer {
+        padding: 30px;
+        text-align: center;
+        color: #666;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 800px) {
+        .hero h2 {
+          font-size: 2.5rem;
+        }
+
+        .user-box {
+          width: 100%;
+          flex-direction: column;
+          margin-top: 15px;
+        }
+
+        input,
+        select {
+          width: 100%;
+        }
+
+        .side-panels {
+          position: relative;
+          top: 0;
+          left: 0;
+          padding: 20px;
+        }
+
+        .panel {
+          width: 100%;
+        }
+
+        .seat {
+          height: 75px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- LOADER -->
+
+    <div id="loader">
+      <h1>MIRA Y APRENDE</h1>
+
+      <p>🎬 Preparando experiencia cinematográfica...</p>
+    </div>
+
+    <!-- AUDIO -->
+
+    <audio id="ticketSound">
+      <source
+        src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_7b1d84f0cf.mp3?filename=correct-2-46134.mp3"
+        type="audio/mp3"
+      />
+    </audio>
+
+    <!-- WHATSAPP -->
+
+    <a class="whatsapp" href="https://wa.me/51989960087" target="_blank">
+      📱 ¿Necesitas ayuda?
+    </a>
+
+    <!-- ADMIN -->
+
+    <button id="adminBtn">👑 Admin</button>
+
+    <!-- PANELS -->
+
+    <div class="side-panels">
+      <div class="panel">
+        <h3>📊 Estadísticas</h3>
+
+        <p id="totalBottles">♻ Botellas: 0</p>
+
+        <p id="totalSeats">🪑 Asientos: 0</p>
+
+        <p id="topMovie">🎬 Más reservada: Ninguna</p>
+
+        <p id="onlineUsers">👥 Usuarios conectados: 1</p>
+      </div>
+
+      <div class="panel">
+        <h3>🏆 Ranking</h3>
+
+        <div id="rankingList">
+          <p>🥇 Sin datos</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🎖 Logros</h3>
+
+        <div id="achievementList">
+          <p>🥉 Nuevo reciclador</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🌟 Campeones</h3>
+
+        <div id="championList">
+          <p>🏆 Aún vacío</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>📊 Meta Escolar</h3>
+
+        <div class="bar-bg">
+          <div class="bar-fill" id="recycleBar"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🧾 Historial</h3>
+
+        <div id="historyList">
+          <p>🎟 Sin historial</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+
+    <header class="topbar">
+      <h1>🎬 Mira y Aprende</h1>
+
+      <div class="user-box">
+        <input type="text" id="name" placeholder="Tu nombre" />
+
+        <select id="grade">
+          <option value="">Tu grado</option>
+
+          <option>Primaria</option>
+          <option>1 Sec</option>
+          <option>2 Sec</option>
+          <option>3 Sec</option>
+          <option>4 Sec</option>
+          <option>5 Sec</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div>
+        <h2>🎬 FESTIVAL DE CINE RECICLABLE 2026</h2>
+
+        <p>Vive una experiencia escolar inolvidable</p>
+
+        <button class="main-btn" onclick="scrollToMovies()">
+          Ver cartelera
+        </button>
+      </div>
+    </section>
+
+    <!-- MOVIES -->
+
+    <section class="movies" id="movies">
+      <h2>🍿 Cartelera</h2>
+
+      <div class="movie-grid" id="movieGrid"></div>
+    </section>
+
+    <!-- COMBOS -->
+
+    <section class="combos">
+      <h2 style="text-align: center; margin-bottom: 30px; font-size: 2.5rem">
+        🍿 Combos
+      </h2>
+
+      <div class="combo-grid">
+        <div class="combo">
+          <img src="https://cdn-icons-png.flaticon.com/512/2515/2515183.png" />
+
+          <h3>Cancha Salada</h3>
+
+          <p>S/5</p>
+        </div>
+
+        <div class="combo">
+          <img src="https://cdn-icons-png.flaticon.com/512/3081/3081986.png" />
+
+          <h3>Cancha Dulce</h3>
+
+          <p>S/6</p>
+        </div>
+
+        <div class="combo">
+          <img src="https://cdn-icons-png.flaticon.com/512/2405/2405479.png" />
+
+          <h3>Gaseosa</h3>
+
+          <p>S/6</p>
+        </div>
+
+        <div class="combo">
+          <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" />
+
+          <h3>Combo Mixto</h3>
+
+          <p>S/9</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVA -->
+
+    <section class="reserve" id="reserve"></section>
+
+    <!-- FOOTER -->
+
+    <div class="footer">Hecho por : v.q.p</div>
+
+    <script>
+      /* USUARIOS */
+
+      let users = parseInt(localStorage.getItem("users") || 0);
+
+      users++;
+
+      localStorage.setItem("users", users);
+
+      document.getElementById("onlineUsers").innerHTML =
+        `👥 Usuarios conectados: ${users}`;
+
+      /* MOVIES */
+
+      const movies = [
+        {
+          id: "mario",
+          title: "🍄 Super Mario Galaxy",
+          genre: "Familiar",
+          desc: "Animación",
+          image:
+            "https://m.media-amazon.com/images/S/pv-target-images/763db971dde3179cd23c0b16a7b9ee93314c35be4dd2e1a8372afa52178779f8.jpg",
+          times: ["2:00 PM", "4:00 PM"],
+        },
+
+        {
+          id: "momia",
+          title: "😱 La Posesión de la Momia",
+          genre: "Terror",
+          desc: "Solo secundaria",
+          image:
+            "https://sacnkprodpecms.blob.core.windows.net/content/posters/HO00008859.jpg",
+          times: ["3:00 PM", "6:00 PM"],
+          terror: true,
+        },
+
+        {
+          id: "michael",
+          title: "🎤 Michael",
+          genre: "Drama",
+          desc: "Biográfica",
+          image:
+            "https://m.media-amazon.com/images/M/MV5BNzllNmRlN2EtMDQyOC00ODJjLTg4OWQtZDNmNGU3YzlkNjc1XkEyXkFqcGc@._V1_.jpg",
+          times: ["1:00 PM", "5:00 PM"],
+        },
+      ];
+
+      const seats = [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+      ];
+
+      const movieGrid = document.getElementById("movieGrid");
+
+      const reserve = document.getElementById("reserve");
+
+      /* CARGAR PELICULAS */
+
+      movies.forEach((movie) => {
+        movieGrid.innerHTML += `
+
+<div class="movie">
+
+<img src="${movie.image}">
+
+<div class="movie-content">
+
+<small>${movie.genre}</small>
+
+<h3>${movie.title}</h3>
+
+<p>${movie.desc}</p>
+
+<button onclick="openMovie('${movie.id}')">
+
+Comprar entrada
+
+</button>
+
+</div>
+
+</div>
+
+`;
+      });
+
+      /* SCROLL */
+
+      function scrollToMovies() {
+        document.getElementById("movies").scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      /* OPEN */
+
+      function openMovie(id) {
+        const name = document.getElementById("name").value.trim();
+
+        const grade = document.getElementById("grade").value;
+
+        const movie = movies.find((m) => m.id === id);
+
+        if (!name) {
+          alert("Escribe tu nombre");
+          return;
+        }
+
+        if (!grade) {
+          alert("Selecciona tu grado");
+          return;
+        }
+
+        if (movie.terror && grade === "Primaria") {
+          alert("Solo secundaria");
+          return;
+        }
+
+        reserve.innerHTML = `
+
+<div class="reserve-box">
+
+<h2>${movie.title}</h2>
+
+<div id="times"></div>
+
+<div id="bookingBox"></div>
+
+</div>
+
+`;
+
+        const times = document.getElementById("times");
+
+        movie.times.forEach((time) => {
+          times.innerHTML += `
+
+<button class="time-btn"
+onclick="showSeats('${movie.id}','${time}')">
+
+${time}
+
+</button>
+
+`;
+        });
+
+        reserve.scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      /* SHOW */
+
+      function showSeats(movieId, time) {
+        document.getElementById("bookingBox").innerHTML = `
+
+<div class="screen">
+PANTALLA
+</div>
+
+<div class="seats">
+
+${seats
+  .map(
+    (seat) => `
+
+<button
+class="seat"
+onclick="toggleSeat(this)">
+
+${seat}
+
+</button>
+
+`,
+  )
+  .join("")}
+
+</div>
+
+<button class="reserve-btn"
+onclick="confirmReserve('${movieId}','${time}')">
+
+Confirmar compra
+
+</button>
+
+`;
+      }
+
+      /* TOGGLE */
+
+      function toggleSeat(btn) {
+        btn.classList.toggle("selected");
+      }
+
+      /* QR */
+
+      function generateQR(text) {
+        return `
+https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(text)}
+`;
+      }
+
+      /* RESERVA */
+
+      function confirmReserve(movieId, time) {
+        const selected = [...document.querySelectorAll(".seat.selected")].map(
+          (s) => s.textContent.trim(),
+        );
+
+        if (selected.length === 0) {
+          alert("Selecciona asientos");
+          return;
+        }
+
+        document.getElementById("ticketSound").play();
+
+        const movie = movies.find((m) => m.id === movieId);
+
+        const name = document.getElementById("name").value;
+
+        const grade = document.getElementById("grade").value;
+
+        const bottles = selected.length * 5;
+
+        /* FORMSPREE */
+
+        fetch("https://formspree.io/f/xdajwzrd", {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            nombre: name,
+            grado: grade,
+            pelicula: movie.title,
+            horario: time,
+            asientos: selected.join(", "),
+            botellas: bottles,
+          }),
+        });
+
+        /* CONTADORES */
+
+        const totalSeats =
+          parseInt(localStorage.getItem("totalSeats") || 0) + selected.length;
+
+        localStorage.setItem("totalSeats", totalSeats);
+
+        document.getElementById("totalSeats").innerHTML =
+          `🪑 Asientos: ${totalSeats}`;
+
+        const totalBottles =
+          parseInt(localStorage.getItem("totalBottles") || 0) + bottles;
+
+        localStorage.setItem("totalBottles", totalBottles);
+
+        document.getElementById("totalBottles").innerHTML =
+          `♻ Botellas: ${totalBottles}`;
+
+        document.getElementById("topMovie").innerHTML =
+          `🎬 Más reservada: ${movie.title}`;
+
+        /* RANKING */
+
+        let ranking = JSON.parse(localStorage.getItem("ranking") || "{}");
+
+        if (!ranking[grade]) {
+          ranking[grade] = 0;
+        }
+
+        ranking[grade] += bottles;
+
+        localStorage.setItem("ranking", JSON.stringify(ranking));
+
+        const sorted = Object.entries(ranking).sort((a, b) => b[1] - a[1]);
+
+        const medals = ["🥇", "🥈", "🥉"];
+
+        document.getElementById("rankingList").innerHTML = sorted
+          .map(
+            (item, index) => `
+
+<p>
+${medals[index] || "🏅"}
+${item[0]} → ${item[1]} botellas
+</p>
+
+`,
+          )
+          .join("");
+
+        /* LOGROS */
+
+        let achievement = "";
+
+        if (totalBottles >= 500) {
+          achievement = "👑 Leyenda del Festival";
+        } else if (totalBottles >= 200) {
+          achievement = "🥇 Maestro del Reciclaje";
+        } else if (totalBottles >= 100) {
+          achievement = "🥈 Fan del Cine";
+        } else {
+          achievement = "🥉 Nuevo reciclador";
+        }
+
+        document.getElementById("achievementList").innerHTML =
+          `<p>${achievement}</p>`;
+
+        /* CAMPEONES */
+
+        document.getElementById("championList").innerHTML += `
+
+<p>
+🏆 ${name}
+→ ${bottles}♻
+</p>
+
+`;
+
+        /* BARRA */
+
+        const progress = Math.min((totalBottles / 1000) * 100, 100);
+
+        document.getElementById("recycleBar").style.width = progress + "%";
+
+        /* HISTORIAL */
+
+        let history = JSON.parse(localStorage.getItem("history") || "[]");
+
+        history.push({
+          nombre: name,
+          pelicula: movie.title,
+          botellas: bottles,
+        });
+
+        localStorage.setItem("history", JSON.stringify(history));
+
+        document.getElementById("historyList").innerHTML = history
+          .map(
+            (h) => `
+
+<p>
+🎬 ${h.nombre}
+→ ${h.pelicula}
+(${h.botellas}♻)
+</p>
+
+`,
+          )
+          .join("");
+
+        /* CONFETI */
+
+        for (let i = 0; i < 100; i++) {
+          const confetti = document.createElement("div");
+
+          confetti.className = "confetti";
+
+          confetti.style.left = Math.random() * 100 + "vw";
+
+          confetti.style.background = `hsl(${Math.random() * 360},100%,50%)`;
+
+          confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+
+          document.body.appendChild(confetti);
+
+          setTimeout(() => {
+            confetti.remove();
+          }, 5000);
+        }
+
+        /* QR */
+
+        const qr = generateQR(`${name}-${movie.title}-${selected.join(",")}`);
+
+        /* TICKET */
+
+        reserve.innerHTML += `
+
+<div class="ticket">
+
+<h3>🎟 Ticket Oficial</h3>
+
+<p><b>Nombre:</b> ${name}</p>
+
+<p><b>Grado:</b> ${grade}</p>
+
+<p><b>Película:</b> ${movie.title}</p>
+
+<p><b>Horario:</b> ${time}</p>
+
+<p><b>Asientos:</b> ${selected.join(", ")}</p>
+
+<p><b>Botellas:</b> ${bottles}</p>
+
+<p><b>Código:</b>
+VQP-${Math.floor(Math.random() * 99999)}
+</p>
+
+<center>
+
+<img src="${qr}" width="150">
+
+</center>
+
+</div>
+
+`;
+
+        /* SUCCESS */
+
+        const success = document.createElement("div");
+
+        success.className = "success";
+
+        success.innerHTML = "✅ Reserva enviada al administrador";
+
+        document.body.appendChild(success);
+
+        setTimeout(() => {
+          success.remove();
+        }, 3000);
+      }
+
+      /* ADMIN */
+
+      document.getElementById("adminBtn").addEventListener("click", () => {
+        const pass = prompt("Contraseña admin");
+
+        if (pass !== "vqp2026") {
+          alert("Contraseña incorrecta");
+          return;
+        }
+
+        alert("👑 Panel administrador activado");
+      });
+    </script>
+  </body>
+</html>
